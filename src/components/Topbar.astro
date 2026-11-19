@@ -27,21 +27,6 @@ import SectionNav from './SectionNav.astro';
         </svg>
         <span data-topbar-copy-label aria-live="polite">Copy</span>
       </button>
-      <button
-        type="button"
-        data-theme-toggle
-        class="btn-press flex min-h-9 min-w-9 cursor-pointer items-center justify-center border-2 border-line-strong bg-surface px-2 text-ink-2 hover:border-blue hover:text-blue-deep"
-        aria-label="Toggle light and dark theme"
-        aria-pressed="true"
-      >
-        <svg class="hidden dark:block" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="dark:hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
       <span class="flex items-center gap-2 text-blue-deep max-[700px]:hidden">
         <span class="inline-block h-2 w-2 animate-blink rounded-full bg-blue" aria-hidden="true"></span>
         Open to work
@@ -50,6 +35,29 @@ import SectionNav from './SectionNav.astro';
     </div>
   </div>
   <SectionNav />
+
+  <!-- Pendant lamp: pull the cord to switch theme (lamp on = light). -->
+  <div class="lamp" data-lamp>
+    <span class="lamp-glow" aria-hidden="true"></span>
+    <div class="lamp-body" data-lamp-body>
+      <span class="lamp-cord" aria-hidden="true"></span>
+      <svg class="lamp-shade" width="40" height="30" viewBox="0 0 40 30" aria-hidden="true">
+        <circle class="lamp-bulb" cx="20" cy="22" r="5.5"></circle>
+        <rect x="16" y="0" width="8" height="5" rx="1" fill="var(--color-line-strong)"></rect>
+        <path d="M3 23 Q3 4 20 4 Q37 4 37 23 Z" fill="var(--color-ink)"></path>
+        <path d="M3 23 H37" stroke="var(--color-blue)" stroke-width="1.5"></path>
+      </svg>
+      <div class="lamp-pull" data-lamp-pull>
+        <button
+          type="button"
+          data-theme-toggle
+          class="lamp-bead"
+          aria-label="Pull the lamp cord to toggle light and dark theme"
+          aria-pressed="true"
+        ></button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <script>
@@ -111,7 +119,7 @@ import SectionNav from './SectionNav.astro';
   }
   syncThemeToggle();
 
-  themeToggle?.addEventListener('click', () => {
+  function applyTheme() {
     const isDark = document.documentElement.classList.toggle('dark');
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     const favicon = document.querySelector<HTMLLinkElement>('link[data-theme-favicon]');
@@ -120,5 +128,146 @@ import SectionNav from './SectionNav.astro';
       localStorage.setItem('ra-theme', isDark ? 'dark' : 'light');
     } catch (e) {}
     syncThemeToggle();
+  }
+
+  // Polygon covering the top of the viewport down to a sine-shaped edge.
+  // `progress` 0 → fully hidden, 1 → fully covering.
+  const WAVE_AMP = 5; // % of viewport height
+  const WAVE_STEPS = 24;
+  function wavePolygon(progress: number, phase: number) {
+    const base = -WAVE_AMP + progress * (100 + WAVE_AMP * 2);
+    const points = ['0% 0%', '100% 0%'];
+    for (let i = WAVE_STEPS; i >= 0; i--) {
+      const x = (i / WAVE_STEPS) * 100;
+      const y = base + WAVE_AMP * Math.sin((x / 100) * Math.PI * 3 + phase);
+      points.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
+    }
+    return `polygon(${points.join(', ')})`;
+  }
+
+  // Damped side-to-side wiggle shared by the old and new page snapshots.
+  const wiggle = [
+    'translateX(0) skewX(0deg)',
+    'translateX(-10px) skewX(1.6deg)',
+    'translateX(8px) skewX(-1.3deg)',
+    'translateX(-6px) skewX(0.9deg)',
+    'translateX(4px) skewX(-0.6deg)',
+    'translateX(-2px) skewX(0.3deg)',
+    'translateX(0) skewX(0deg)',
+  ];
+
+  let animating = false;
+
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function switchTheme() {
+    if (!document.startViewTransition || prefersReducedMotion()) {
+      applyTheme();
+      return;
+    }
+    if (animating) return;
+    animating = true;
+
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(() => {
+      const duration = 900;
+      const frames = 30;
+      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+      const reveal = Array.from({ length: frames + 1 }, (_, i) => {
+        const t = i / frames;
+        return { clipPath: wavePolygon(ease(t), t * Math.PI * 4) };
+      });
+      const wiggleFrames = wiggle.map((transform) => ({ transform }));
+      const timing = { duration, easing: 'linear', fill: 'both' as const };
+
+      document.documentElement.animate(reveal, {
+        ...timing,
+        pseudoElement: '::view-transition-new(root)',
+      });
+      document.documentElement.animate(wiggleFrames, {
+        ...timing,
+        easing: 'ease-out',
+        pseudoElement: '::view-transition-image-pair(root)',
+      });
+    });
+    transition.finished.finally(() => {
+      animating = false;
+    });
+  }
+
+  // ---- Lamp pull cord ----
+  const lamp = document.querySelector<HTMLElement>('[data-lamp]');
+  const lampBody = document.querySelector<HTMLElement>('[data-lamp-body]');
+  const MAX_PULL = 46;
+  const PULL_THRESHOLD = 16;
+  let startY = 0;
+  let dragging = false;
+  let pull = 0;
+
+  function setPull(px: number) {
+    pull = px;
+    lamp?.style.setProperty('--pull', `${px}px`);
+  }
+
+  function releaseCord(shouldToggle: boolean) {
+    lamp?.classList.remove('is-dragging');
+    setPull(0);
+    if (!shouldToggle) return;
+    if (lampBody && !prefersReducedMotion()) {
+      lampBody.classList.remove('is-swinging');
+      void lampBody.offsetWidth; // restart the swing animation
+      lampBody.classList.add('is-swinging');
+    }
+    // Let the cord snap back before the page snapshot is taken.
+    window.setTimeout(switchTheme, prefersReducedMotion() ? 0 : 170);
+  }
+
+  themeToggle?.addEventListener('pointerdown', (e) => {
+    if (animating) return;
+    dragging = true;
+    startY = e.clientY;
+    themeToggle.setPointerCapture(e.pointerId);
+    lamp?.classList.add('is-dragging');
+  });
+
+  themeToggle?.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const raw = Math.max(0, e.clientY - startY);
+    // Rubber-band: easy at first, stiffer near the end.
+    setPull(MAX_PULL * (1 - Math.exp(-raw / MAX_PULL)));
+  });
+
+  function endDrag(cancelled: boolean) {
+    if (!dragging) return;
+    dragging = false;
+    const wasTap = pull < 3;
+    if (wasTap && !cancelled) {
+      autoPull();
+      return;
+    }
+    releaseCord(!cancelled && pull >= PULL_THRESHOLD);
+  }
+
+  themeToggle?.addEventListener('pointerup', () => endDrag(false));
+  themeToggle?.addEventListener('pointercancel', () => endDrag(true));
+
+  // Tap or keyboard: animate a short tug, then release.
+  function autoPull() {
+    if (animating) return;
+    if (prefersReducedMotion()) {
+      releaseCord(true);
+      return;
+    }
+    setPull(MAX_PULL * 0.65);
+    window.setTimeout(() => releaseCord(true), 140);
+  }
+
+  // Pointer interactions are handled above; only keyboard activation
+  // (Enter/Space, which reports detail === 0) comes through here.
+  themeToggle?.addEventListener('click', (e) => {
+    if (e.detail !== 0) return;
+    autoPull();
   });
 </script>
