@@ -29,8 +29,6 @@
 
   --grid-strength: 7%;
 
-  --animate-blink: blink 2s ease-in-out infinite;
-  --animate-blink-fast: blink 1s step-end infinite;
   --animate-fade-up: fade-up 0.5s ease forwards;
 }
 
@@ -55,16 +53,6 @@
   --color-stamp: oklch(72% 0.19 28);
 
   --grid-strength: 10%;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
 }
 
 @keyframes fade-up {
@@ -250,11 +238,6 @@ summary:focus-visible {
   }
   #spotlight {
     display: none;
-  }
-  .animate-blink,
-  .animate-blink-fast {
-    animation: none;
-    opacity: 1;
   }
 }
 

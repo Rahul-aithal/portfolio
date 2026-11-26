@@ -32,6 +32,7 @@ export const projects: Project[] = [
       "A habit and daily-task tracker that checks some of the work for me. <strong>One Go binary</strong> with Postgres behind it computes streaks from check-ins, snapshots Google Tasks daily, and lets <strong>GitHub activity tick off the coding habit</strong> by itself. Finished tasks earn points I can spend to rescue a missed day.",
     tags: ["Go", "PostgreSQL", "React", "TanStack Start", "Tailwind", "Google OAuth"],
     links: [
+      { label: "open (invite only) ↗", href: "https://streaks.devaithal.tech" },
       { label: "code ↗", href: "https://github.com/Rahul-aithal/streaks" },
     ],
   },
