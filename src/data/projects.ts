@@ -25,9 +25,29 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    num: "07",
+    name: "Streaks",
+    featured: true,
+    story:
+      "A habit and daily-task tracker that checks some of the work for me. <strong>One Go binary</strong> with Postgres behind it computes streaks from check-ins, snapshots Google Tasks daily, and lets <strong>GitHub activity tick off the coding habit</strong> by itself. Finished tasks earn points I can spend to rescue a missed day.",
+    tags: ["Go", "PostgreSQL", "React", "TanStack Start", "Tailwind", "Google OAuth"],
+    links: [
+      { label: "code ↗", href: "https://github.com/Rahul-aithal/streaks" },
+    ],
+  },
+  {
+    num: "08",
+    name: "lanchat",
+    story:
+      "Terminal chat for whoever is on the same Wi-Fi, with <strong>no server and no setup</strong>. Peers find each other over UDP broadcast and connect directly, and password-protected rooms are <strong>encrypted with AES-256-GCM</strong>. Made for passing code snippets, tokens and files across a room.",
+    tags: ["Go", "UDP", "P2P", "AES-256-GCM", "TUI"],
+    links: [
+      { label: "code ↗", href: "https://github.com/Rahul-aithal/lanchat" },
+    ],
+  },
+  {
     num: "06",
     name: "Vaultr",
-    featured: true,
     story:
       "A file-sharing platform built around limits that actually mean something — <strong>GitHub OAuth</strong>, expiry dates, download caps, and a real-time dashboard on top of object storage. Shipped <strong>8 versioned releases</strong> while iterating on it.",
     tags: ["Next.js 16", "TypeScript", "Tailwind", "Radix UI", "PostgreSQL", "Drizzle ORM", "MinIO", "Docker", "GitHub Actions"],
