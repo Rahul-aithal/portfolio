@@ -38,7 +38,7 @@ export const projects: Project[] = [
   },
   {
     num: "08",
-    name: "lanchat",
+    name: "Lanchat",
     story:
       "Terminal chat for whoever is on the same Wi-Fi, with <strong>no server and no setup</strong>. Peers find each other over UDP broadcast and connect directly, and password-protected rooms are <strong>encrypted with AES-256-GCM</strong>. Made for passing code snippets, tokens and files across a room.",
     tags: ["Go", "UDP", "P2P", "AES-256-GCM", "TUI"],
