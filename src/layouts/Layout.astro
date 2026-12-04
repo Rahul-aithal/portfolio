@@ -84,7 +84,6 @@ const structuredData = {
     <script is:inline>
       // Default to dark; a stored choice wins. Runs before first paint (no flash).
       (function () {
-        document.documentElement.classList.add('js');
         var theme = 'dark';
         try {
           var stored = localStorage.getItem('ra-theme');
@@ -108,85 +107,14 @@ const structuredData = {
     />
   </head>
   <body>
-    <div id="spotlight" aria-hidden="true"></div>
     <Topbar />
 
-    <div class="mx-auto max-w-[920px] px-8 pb-16 max-[600px]:px-5">
+    <div class="mx-auto max-w-[760px] px-8 pb-16 max-[600px]:px-5">
       <main>
         <slot />
       </main>
       <Footer />
     </div>
 
-    <script is:inline>
-      // Cursor spotlight — lerped radial glow, fine pointers only.
-      (function () {
-        var spot = document.getElementById('spotlight');
-        if (!spot) return;
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        var root = document.documentElement;
-        var tx = window.innerWidth / 2;
-        var ty = 200;
-        var x = tx;
-        var y = ty;
-        var raf = 0;
-
-        function loop() {
-          x += (tx - x) * 0.12;
-          y += (ty - y) * 0.12;
-          root.style.setProperty('--spot-x', x + 'px');
-          root.style.setProperty('--spot-y', y + 'px');
-          if (Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4) {
-            raf = requestAnimationFrame(loop);
-          } else {
-            raf = 0;
-          }
-        }
-
-        window.addEventListener(
-          'pointermove',
-          function (e) {
-            tx = e.clientX;
-            ty = e.clientY;
-            spot.classList.add('on');
-            if (!raf) raf = requestAnimationFrame(loop);
-          },
-          { passive: true },
-        );
-      })();
-    </script>
-
-    <script is:inline>
-      // Scroll reveals — progressive enhancement, IO-gated.
-      (function () {
-        var els = document.querySelectorAll('[data-reveal]');
-        if (!els.length) return;
-        if (
-          !('IntersectionObserver' in window) ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
-          els.forEach(function (el) {
-            el.classList.add('revealed');
-          });
-          return;
-        }
-        var io = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-        );
-        els.forEach(function (el) {
-          io.observe(el);
-        });
-      })();
-    </script>
   </body>
 </html>

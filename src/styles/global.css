@@ -26,10 +26,6 @@
   --color-blue-deep: oklch(42% 0.15 262);
   --color-blue-wash: oklch(94% 0.032 262);
   --color-stamp: oklch(57% 0.19 28);
-
-  --grid-strength: 7%;
-
-  --animate-fade-up: fade-up 0.5s ease forwards;
 }
 
 /* terminal nod (dark, default): near-black warm sheet, amber phosphor accents */
@@ -51,15 +47,6 @@
   --color-blue-deep: oklch(82% 0.15 80);
   --color-blue-wash: oklch(20% 0.05 75);
   --color-stamp: oklch(72% 0.19 28);
-
-  --grid-strength: 10%;
-}
-
-@keyframes fade-up {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Nothing (e.g. the lamp glow) may widen the page: on mobile, body
@@ -81,147 +68,25 @@ main section[id] {
 
 /* Section tab-bar */
 .section-tab {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.45rem 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-ink-2);
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
+  display: inline-block;
+  padding: 0.6rem 0.75rem;
+  font-size: 13px;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .section-tab:hover {
-  color: var(--color-blue-deep);
-}
-
-.section-tab-num {
-  font-size: 9.5px;
-  color: var(--color-faint);
-}
-
-.section-tab:hover .section-tab-num {
-  color: var(--color-blue);
+  color: var(--color-ink);
 }
 
 .section-tab[aria-current="true"] {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-.section-tab[aria-current="true"] .section-tab-num {
-  color: inherit;
-  opacity: 0.65;
+  color: var(--color-ink);
+  border-bottom-color: var(--color-blue);
 }
 
 body {
-  @apply bg-paper font-sans text-[15px] leading-relaxed text-ink-1 antialiased min-h-screen overflow-x-clip;
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklch, var(--color-blue) var(--grid-strength), transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--color-blue) var(--grid-strength), transparent) 1px,
-      transparent 1px
-    );
-  background-size: 28px 28px;
-}
-
-/* cursor spotlight — position driven by JS via --spot-x/--spot-y */
-:root {
-  --spot-x: 50vw;
-  --spot-y: 20vh;
-  /* kept faint: multiply darkens the text underneath on light paper */
-  --spot-glow: color-mix(in oklch, var(--color-blue) 8%, transparent);
-}
-
-.dark {
-  --spot-glow: color-mix(in oklch, var(--color-blue) 17%, transparent);
-}
-
-#spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  background: radial-gradient(
-    340px circle at var(--spot-x) var(--spot-y),
-    var(--spot-glow),
-    transparent 70%
-  );
-  /* multiply reads on light paper; screen reads on the dark sheet */
-  mix-blend-mode: multiply;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.dark #spotlight {
-  mix-blend-mode: screen;
-}
-
-#spotlight.on {
-  opacity: 1;
-}
-
-/* scroll reveals — hidden only when JS runs (progressive enhancement) */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease,
-    translate 0.25s ease,
-    box-shadow 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.js [data-reveal].revealed {
-  opacity: 1;
-  transform: none;
-}
-
-/* animated underline sweep for links */
-.u-sweep {
-  position: relative;
-}
-
-.u-sweep::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 2px;
-  background: var(--color-blue);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-
-.u-sweep:hover::after {
-  transform: scaleX(1);
-}
-
-/* press-down state for buttons */
-.btn-press {
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.btn-press:active {
-  transform: translateY(1px);
+  @apply bg-paper font-sans text-[16px] leading-relaxed text-ink-1 antialiased min-h-screen overflow-x-clip;
 }
 
 a:focus-visible,
@@ -236,14 +101,6 @@ summary:focus-visible {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-  }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  #spotlight {
-    display: none;
   }
 }
 
@@ -265,7 +122,7 @@ summary:focus-visible {
   --bulb-on: oklch(88% 0.15 85);
   position: absolute;
   top: 100%;
-  right: max(8px, calc((100% - 920px) / 2 - 60px));
+  right: max(8px, calc((100% - 760px) / 2 - 60px));
   width: 40px;
   pointer-events: none;
 }

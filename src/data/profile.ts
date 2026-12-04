@@ -15,7 +15,7 @@ export const profile = {
   email: 'aithalrahul34@gmail.com',
   education: 'BNMIT CSE · Final Year',
   summary:
-    'Final-year CS student who builds things to understand how they work. Backend systems, full-stack products, the occasional low-level rabbit hole. Currently a Frontend Developer intern at XParth Technologies, learning Go properly, and building with MCP and LLM tooling.',
+    'Final-year computer science student at BNMIT. I mostly build backends and full-stack web apps, and lately I write most of my side projects in Go. Right now I\'m a frontend intern at XParth Technologies.',
   links: [
     { label: 'GitHub', href: 'https://github.com/Rahul-aithal' },
     {
@@ -29,12 +29,10 @@ export const profile = {
 
 // Add or remove lines here without changing the rendered page or agent brief.
 export const currently: string[] = [
-  'Currently interning as <strong>Frontend Developer at XParth Technologies</strong> — building a Next.js/TypeScript admin platform.',
-  'Wrapped up a 15-month internship at a cybersecurity firm — shipped a <strong>B2B SaaS platform</strong> across the full stack. Real production, real users, real deadlines.',
-  '<strong>Actively looking</strong> for full-time or internship roles in backend, full-stack, or developer tooling.',
-  'Going deeper into <strong>Go</strong> — concurrency, the runtime, why it makes systems people so happy.',
-  'Building with <strong>MCP and LLM tooling</strong> — wiring AI into real products without things falling apart.',
-  'Writing on <strong>Medium</strong> when I have something worth saying.',
+      'Looking for full-time or internship roles in backend, full-stack, or developer tooling.',
+  'Learning Go in depth: concurrency and how the runtime works.',
+  'Building MCP servers and other LLM tooling.',
+  'Writing the occasional post on Medium.',
 ];
 
 export interface Experience {
@@ -54,10 +52,10 @@ export const experiences: Experience[] = [
     location: 'Remote',
     period: 'Jul 2026 – Present',
     bullets: [
-      'Building a <strong>Next.js/TypeScript admin platform</strong> — shipped <strong>10+ pages</strong> across routing, layouts, and complex UI states.',
-      'Built <strong>reusable components</strong> and <strong>file import workflows</strong> that other screens compose instead of re-implementing.',
-      'Server state managed with <strong>TanStack Query</strong>; UI composed from <strong>shadcn/ui</strong> components.',
-      'Integrated <strong>PostHog analytics</strong> to measure feature usage and adoption.',
+      'Building a Next.js/TypeScript admin platform. Shipped 10+ pages so far.',
+      'Built shared components and file import workflows that other screens reuse.',
+      'Server state with TanStack Query, UI built on shadcn/ui.',
+      'Integrated PostHog analytics to measure feature usage and adoption.',
     ],
     tags: ['Next.js', 'TypeScript', 'TanStack Query', 'shadcn/ui', 'PostHog'],
   },
@@ -67,9 +65,9 @@ export const experiences: Experience[] = [
     location: 'Remote',
     period: 'Feb 2025 – Apr 2026',
     bullets: [
-      'Built and maintained core modules of a <strong>cybersecurity-focused B2B SaaS platform</strong>, contributing across frontend, backend, and automation layers.',
-      'Developed frontend and backend features — <strong>REST APIs</strong>, <strong>database integrations</strong>, and <strong>automation workflows</strong> — using React, TypeScript, NestJS, Express.js, MongoDB, and n8n.',
-      'Automated repetitive workflows and improved <strong>development and operational efficiency</strong> across the team.',
+      'Built and maintained core modules of a cybersecurity-focused B2B SaaS platform, contributing across frontend, backend, and automation layers.',
+      'Built REST APIs, database integrations and automation workflows with React, TypeScript, NestJS, Express.js, MongoDB and n8n.',
+      'Automated repetitive team workflows with n8n.',
     ],
     tags: ['React', 'TypeScript', 'NestJS', 'Express.js', 'MongoDB', 'n8n'],
   },

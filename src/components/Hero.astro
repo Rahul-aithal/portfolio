@@ -5,63 +5,32 @@ import { profile } from '../data/profile';
 const links = profile.links;
 ---
 
-<section class="border-b-2 border-line-strong py-16 max-[600px]:py-10" aria-labelledby="hero-heading">
-  <div class="mb-5 font-mono text-[11px] tracking-[0.25em] text-blue-deep uppercase" data-reveal>
-    Dwg. no. RA-01 <span class="text-faint" aria-hidden="true">——</span> Identification
-  </div>
-
+<section class="border-b border-line pt-16 pb-12 max-[600px]:pt-10" aria-labelledby="hero-heading">
   <h1
     id="hero-heading"
-    class="font-display leading-[0.95] font-bold tracking-tight text-ink"
-    style="font-size: clamp(48px, 9vw, 96px);"
-    data-reveal
+    class="font-display leading-none font-bold tracking-tight text-ink"
+    style="font-size: clamp(40px, 7vw, 64px);"
   >
-    Rahul<br />
-    <span class="text-blue">Aithal</span>
+    Rahul Aithal
   </h1>
 
-  <div
-    class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[12px] tracking-[0.12em] uppercase"
-    data-reveal
-    style="transition-delay: 120ms;"
-  >
-    <span class="bg-blue px-2 py-0.5 font-semibold text-white dark:text-paper">Full-stack developer</span>
-    <span aria-hidden="true" class="text-faint">/</span>
-    <span class="text-ink-2">Systems builder</span>
-    <span aria-hidden="true" class="text-faint">/</span>
-    <span class="text-ink-2">Bengaluru, IN</span>
-  </div>
+  <p class="mt-3 text-[17px] text-ink-2">
+    Full-stack developer in Bengaluru, India
+  </p>
 
-  <div
-    class="mt-8 max-w-[640px] border-2 border-line-strong bg-surface p-6 max-[600px]:p-5"
-    data-reveal
-    style="transition-delay: 200ms;"
-  >
-    <div class="mb-3 font-mono text-[10px] tracking-[0.25em] text-muted uppercase">
-      Spec — summary
-    </div>
-    <p class="text-[16px] leading-[1.75] font-light text-ink-1">
-      {profile.summary}
-    </p>
-  </div>
+  <p class="mt-8 max-w-[600px] text-[17px] leading-[1.7] text-ink-1">
+    {profile.summary}
+  </p>
 
-  <nav
-    class="mt-7 flex flex-wrap gap-x-7 gap-y-3"
-    aria-label="Profiles and contact"
-    data-reveal
-    style="transition-delay: 280ms;"
-  >
+  <nav class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]" aria-label="Profiles and contact">
     {
-      links.map((link, i) => (
+      links.map((link) => (
         <a
           href={link.href}
           target={link.href.startsWith('mailto:') ? undefined : '_blank'}
           rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-          class="u-sweep group font-mono text-[12px] tracking-[0.12em] text-ink-2 uppercase transition-colors duration-150 hover:text-blue-deep"
+          class="text-blue-deep underline decoration-line underline-offset-4 transition-colors hover:decoration-blue"
         >
-          <span class="mr-1.5 text-faint group-hover:text-blue" aria-hidden="true">
-            [{String(i + 1).padStart(2, '0')}]
-          </span>
           {link.label}
         </a>
       ))

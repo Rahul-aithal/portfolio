@@ -3,36 +3,23 @@ import SectionNav from './SectionNav.astro';
 ---
 
 <header
-  class="sticky top-0 z-100 overflow-x-clip border-b-2 border-line-strong bg-paper/90 backdrop-blur-sm"
+  class="sticky top-0 z-100 overflow-x-clip border-b border-line bg-paper/90 backdrop-blur-sm"
 >
-  <div
-    class="mx-auto flex max-w-[920px] items-center justify-between gap-3 px-8 py-2.5 font-mono text-[11px] tracking-[0.14em] uppercase max-[600px]:px-5"
-  >
-    <div class="flex items-center gap-3 text-ink-2">
-      <span class="bg-ink px-2 py-0.5 font-semibold text-paper">RA</span>
-      <span class="font-semibold text-ink">Portfolio</span>
-      <span class="text-faint max-[600px]:hidden" aria-hidden="true">/</span>
-      <span class="max-[600px]:hidden">Bengaluru · IN</span>
-    </div>
-    <div class="flex items-center gap-2.5 text-ink-2">
-      <button
-        type="button"
-        data-topbar-copy
-        class="btn-press flex min-h-9 cursor-pointer items-center gap-2 border-2 border-line-strong bg-surface px-3 text-ink-2 hover:border-blue hover:text-blue-deep"
-        aria-label="Copy complete profile as Markdown for AI agents"
-      >
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <span data-topbar-copy-label aria-live="polite">Copy</span>
-      </button>
-      <span class="flex items-center gap-2 text-blue-deep max-[700px]:hidden">
-        <span class="inline-block h-2 w-2 rounded-full bg-blue" aria-hidden="true"></span>
-        Open to work
-      </span>
-      <span id="clock" class="text-muted tabular-nums max-[480px]:hidden"></span>
-    </div>
+  <div class="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-8 py-3 max-[600px]:px-5">
+    <a href="#" class="font-display text-[15px] font-semibold text-ink">Rahul Aithal</a>
+    <button
+      type="button"
+      data-topbar-copy
+      title="Copy my full profile as Markdown, e.g. to paste into an AI assistant"
+      class="flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-line px-3 text-[13px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
+      aria-label="Copy full profile as Markdown"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span data-topbar-copy-label aria-live="polite">Copy as Markdown</span>
+    </button>
   </div>
   <SectionNav />
 
@@ -61,19 +48,6 @@ import SectionNav from './SectionNav.astro';
 </header>
 
 <script>
-  function tick() {
-    const t = new Date().toLocaleTimeString('en-GB', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      timeZone: 'Asia/Kolkata',
-    });
-    const el = document.getElementById('clock');
-    if (el) el.textContent = t + ' IST';
-  }
-  tick();
-  setInterval(tick, 1000);
-
   function fallbackCopy(text: string) {
     const textarea = document.createElement('textarea');
     textarea.value = text;
@@ -91,7 +65,7 @@ import SectionNav from './SectionNav.astro';
 
   const copyButton = document.querySelector<HTMLButtonElement>('[data-topbar-copy]');
   const copyLabel = copyButton?.querySelector<HTMLElement>('[data-topbar-copy-label]');
-  const defaultLabel = 'Copy';
+  const defaultLabel = 'Copy as Markdown';
 
   copyButton?.addEventListener('click', async () => {
     const brief = document.getElementById('agent-brief');
@@ -102,7 +76,7 @@ import SectionNav from './SectionNav.astro';
       } else {
         fallbackCopy(brief.textContent ?? '');
       }
-      copyLabel.textContent = 'Copied ✓';
+      copyLabel.textContent = 'Copied';
     } catch {
       copyLabel.textContent = 'Failed';
     }

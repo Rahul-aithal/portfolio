@@ -1,25 +1,22 @@
 ---
 const tabs = [
-  { num: '01', label: 'Currently', href: '#section-currently' },
-  { num: '02', label: 'Experience', href: '#section-experience' },
-  { num: '03', label: 'Projects', href: '#section-things-i-ve-built' },
-  { num: '04', label: 'Stack', href: '#section-stack' },
+  { label: 'Now', href: '#section-currently' },
+  { label: 'Experience', href: '#section-experience' },
+  { label: 'Projects', href: '#section-things-i-ve-built' },
+  { label: 'Stack', href: '#section-stack' },
 ];
 ---
 
-<nav aria-label="Sections" class="border-t border-line">
-  <div class="mx-auto max-w-[920px] px-8 max-[600px]:px-5">
+<nav aria-label="Sections">
+  <div class="mx-auto max-w-[760px] px-5 max-[600px]:px-2">
     <ul
       data-section-nav
-      class="flex gap-1 overflow-x-auto py-1 whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="flex gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {
         tabs.map((tab) => (
           <li class="shrink-0">
             <a href={tab.href} class="section-tab">
-              <span class="section-tab-num" aria-hidden="true">
-                {tab.num}
-              </span>
               {tab.label}
             </a>
           </li>
