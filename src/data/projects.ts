@@ -39,9 +39,10 @@ export const projects: Project[] = [
     num: "08",
     name: "Lanchat",
     story:
-      "Terminal chat for whoever is on the same Wi-Fi, with no server and no setup. Peers find each other over UDP broadcast and connect directly, and password-protected rooms are encrypted with AES-256-GCM. Made for passing code snippets, tokens and files across a room.",
+      "Terminal chat for whoever is on the same Wi-Fi, with no server and no setup. Peers find each other over UDP broadcast, falling back to probing the subnet directly on networks that filter it, then connect directly. Password-protected rooms are encrypted with AES-256-GCM. Made for passing code snippets, tokens and files across a room.",
     tags: ["Go", "UDP", "P2P", "AES-256-GCM", "TUI"],
     links: [
+      { label: "Site", href: "https://lanchat.devaithal.tech" },
       { label: "Code", href: "https://github.com/Rahul-aithal/lanchat" },
     ],
   },
