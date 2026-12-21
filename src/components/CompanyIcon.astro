@@ -1,0 +1,10 @@
+---
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+{/* Decorative: the company name is always written next to it. */}
+<img src={src} width="56" height="56" alt="" class="size-14 shrink-0 self-start rounded-[0.9rem]" />

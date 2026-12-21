@@ -81,40 +81,23 @@ const structuredData = {
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-    <script is:inline>
-      // Default to dark; a stored choice wins. Runs before first paint (no flash).
-      (function () {
-        var theme = 'dark';
-        try {
-          var stored = localStorage.getItem('ra-theme');
-          if (stored === 'light' || stored === 'dark') theme = stored;
-        } catch (e) {}
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-        document.documentElement.style.colorScheme = theme;
-        var favicon = document.querySelector('link[data-theme-favicon]');
-        if (favicon) favicon.href = theme === 'light' ? '/favicon-light.svg' : '/favicon.svg';
-      })();
-    </script>
-
-    <!-- No-JS fallback matches the no-JS page (light); the pre-paint script
-         immediately swaps it to the stored/default theme's favicon. -->
-    <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" data-theme-favicon />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="relative">
     <Topbar />
 
-    <div class="mx-auto max-w-[760px] px-8 pb-16 max-[600px]:px-5">
-      <main>
-        <slot />
-      </main>
-      <Footer />
-    </div>
+    <main>
+      <slot />
+    </main>
+    <Footer />
 
   </body>
 </html>

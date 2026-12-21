@@ -1,29 +1,27 @@
 ---
 const tabs = [
-  { label: 'Now', href: '#section-currently' },
-  { label: 'Experience', href: '#section-experience' },
   { label: 'Projects', href: '#section-things-i-ve-built' },
+  { label: 'Experience', href: '#section-experience' },
   { label: 'Stack', href: '#section-stack' },
+  { label: 'Contact', href: '#section-contact' },
 ];
 ---
 
 <nav aria-label="Sections">
-  <div class="mx-auto max-w-[760px] px-5 max-[600px]:px-2">
-    <ul
-      data-section-nav
-      class="flex gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {
-        tabs.map((tab) => (
-          <li class="shrink-0">
-            <a href={tab.href} class="section-tab">
-              {tab.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+  <ul data-section-nav class="-ml-2 flex">
+    {
+      tabs.map((tab) => (
+        <li>
+          <a
+            href={tab.href}
+            class="block px-2 py-2.5 transition-colors hover:text-ink aria-[current=true]:text-ink min-[861px]:mr-4"
+          >
+            {tab.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </nav>
 
 <script>
@@ -31,19 +29,17 @@ const tabs = [
     const nav = document.querySelector('[data-section-nav]');
     if (!nav) return;
     const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    // Watch the whole section each heading belongs to, not just the heading.
     const targets = links
-      .map((a) => document.querySelector(a.getAttribute('href') ?? ''))
-      .filter((el): el is Element => el !== null);
+      .map((a) => document.querySelector(a.getAttribute('href') ?? '')?.closest('section, footer'))
+      .filter((el) => el instanceof HTMLElement);
     if (!links.length || !targets.length) return;
 
-    function setActive(id: string) {
+    function setActive(section?: Element) {
       links.forEach((a) => {
-        const isActive = a.getAttribute('href') === '#' + id;
+        const isActive = !!section?.querySelector(a.getAttribute('href') ?? '');
         if (isActive) {
           a.setAttribute('aria-current', 'true');
-          try {
-            a.scrollIntoView({ inline: 'center', block: 'nearest' });
-          } catch (e) {}
         } else {
           a.removeAttribute('aria-current');
         }
@@ -53,20 +49,17 @@ const tabs = [
     // Without IO there is no spy — the tabs remain plain working anchors.
     if (!('IntersectionObserver' in window)) return;
 
+    const crossing = new Set<Element>();
     const io = new IntersectionObserver(
       (entries) => {
-        let best: IntersectionObserverEntry | null = null;
-        entries.forEach((entry) => {
-          if (
-            entry.isIntersecting &&
-            (!best || entry.intersectionRatio > best.intersectionRatio)
-          ) {
-            best = entry;
-          }
-        });
-        if (best?.target.id) setActive(best.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) crossing.add(entry.target);
+          else crossing.delete(entry.target);
+        }
+        setActive([...crossing].at(-1));
       },
-      { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.1, 0.25, 0.5] },
+      // A thin line across the middle of the screen.
+      { rootMargin: '-50% 0px -49% 0px' },
     );
     targets.forEach((target) => io.observe(target));
   })();

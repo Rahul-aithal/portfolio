@@ -1,13 +1,22 @@
 ---
-import SectionHeader from './SectionHeader.astro';
 import ProjectCard from './ProjectCard.astro';
+import { demoFor } from '../data/demos';
 import { projects } from '../data/projects';
+
+// The first three get the big screen; the rest stay small so the page stays short.
+const big = projects.slice(0, 3);
+// A project without a recording goes last, where it leaves no hole in the grid.
+const small = projects
+  .slice(3)
+  .toSorted((a, b) => Number(!demoFor(a.name)) - Number(!demoFor(b.name)));
 ---
 
-<section class="border-b border-line py-12" aria-labelledby="section-things-i-ve-built">
-  <SectionHeader title="Projects" id="section-things-i-ve-built" />
+<section aria-labelledby="section-things-i-ve-built">
+  <h2 id="section-things-i-ve-built" class="sr-only">Projects</h2>
 
-  <div class="flex flex-col divide-y divide-line">
-    {projects.map((project) => <ProjectCard {...project} />)}
+  {big.map((project) => <ProjectCard {...project} big />)}
+
+  <div class="page mt-16 grid grid-cols-2 gap-x-8 gap-y-20 max-[860px]:mt-10 max-[860px]:grid-cols-1 max-[860px]:gap-y-16">
+    {small.map((project) => <ProjectCard {...project} />)}
   </div>
 </section>

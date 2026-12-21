@@ -14,8 +14,10 @@ export const profile = {
     'Available for full-time roles and internships in backend, full-stack, or developer tooling.',
   email: 'aithalrahul34@gmail.com',
   education: 'BNMIT CSE · Final Year',
+  /** Shown at the top of the page; the summary below is for the Markdown version. */
+  headline: 'Final-year CS student in Bengaluru. I build backends and web apps, lately in Go.',
   summary:
-    'Final-year computer science student at BNMIT. I mostly build backends and full-stack web apps, and lately I write most of my side projects in Go. Right now I\'m a frontend intern at XParth Technologies.',
+    'Final-year computer science student at BNMIT. I mostly build backends and full-stack web apps, and lately I write most of my side projects in Go.',
   links: [
     { label: 'GitHub', href: 'https://github.com/Rahul-aithal' },
     {
@@ -27,12 +29,28 @@ export const profile = {
   ] satisfies ProfileLink[],
 };
 
-// Add or remove lines here without changing the rendered page or agent brief.
-export const currently: string[] = [
-      'Looking for full-time or internship roles in backend, full-stack, or developer tooling.',
-  'Learning Go in depth: concurrency and how the runtime works.',
-  'Building MCP servers and other LLM tooling.',
-  'Writing the occasional post on Medium.',
+export interface Status {
+  /** Label in icons.ts, or a file name in src/logos. */
+  icon: string;
+  /** Shown on the page. */
+  short: string;
+  /** Used in the Markdown version. */
+  full: string;
+}
+
+export const currently: Status[] = [
+  {
+    icon: 'job',
+    short: 'Open to full-time roles and internships',
+    full: 'Looking for full-time or internship roles in backend, full-stack, or developer tooling.',
+  },
+  {
+    icon: 'Go',
+    short: 'Learning Go in depth',
+    full: 'Learning Go in depth: concurrency and how the runtime works.',
+  },
+  { icon: 'MCP', short: 'Building MCP servers', full: 'Building MCP servers and other LLM tooling.' },
+  { icon: 'Medium', short: 'Writing now and then', full: 'Writing the occasional post on Medium.' },
 ];
 
 export interface Experience {
@@ -40,6 +58,11 @@ export interface Experience {
   company: string;
   location: string;
   period: string;
+  /** The one line shown on the page; the bullets are for the Markdown version. */
+  short: string;
+  site: string;
+  /** Square company icon in public/. */
+  icon: string;
   bullets: string[];
   tags: string[];
 }
@@ -49,6 +72,9 @@ export const experiences: Experience[] = [
   {
     role: 'Frontend Developer Intern',
     company: 'XParth Technologies',
+    short: 'Building an admin platform in Next.js. 10+ pages shipped so far.',
+    site: 'https://xparth.com',
+    icon: '/logos/xparth.png',
     location: 'Remote',
     period: 'Jul 2026 – Present',
     bullets: [
@@ -62,6 +88,9 @@ export const experiences: Experience[] = [
   {
     role: 'Full-Stack Developer Intern',
     company: 'Pragya Cyber Ltd.',
+    short: 'Built core modules of a cybersecurity SaaS, from frontend to automation.',
+    site: 'https://pragyacyber.com',
+    icon: '/logos/pragya-cyber.png',
     location: 'Remote',
     period: 'Feb 2025 – Apr 2026',
     bullets: [
@@ -72,6 +101,9 @@ export const experiences: Experience[] = [
     tags: ['React', 'TypeScript', 'NestJS', 'Express.js', 'MongoDB', 'n8n'],
   },
 ];
+
+/** The job shown at the top of the page; undefined when no role is ongoing. */
+export const currentJob = experiences.find((job) => job.period.endsWith('Present'));
 
 export interface SkillGroup {
   label: string;

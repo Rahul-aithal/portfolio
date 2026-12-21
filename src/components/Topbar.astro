@@ -2,52 +2,35 @@
 import SectionNav from './SectionNav.astro';
 ---
 
+{/* Clear over the opening scene, solid once the page scrolls under it. */}
 <header
-  class="sticky top-0 z-100 overflow-x-clip border-b border-line bg-paper/90 backdrop-blur-sm"
+  data-topbar
+  class="sticky top-0 z-10 pb-1 text-[0.9375rem] transition-colors duration-300 data-scrolled:bg-ground"
 >
-  <div class="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-8 py-3 max-[600px]:px-5">
-    <a href="#" class="font-display text-[15px] font-semibold text-ink">Rahul Aithal</a>
+  <div class="page flex items-center justify-between py-2.5">
+    <SectionNav />
     <button
       type="button"
       data-topbar-copy
       title="Copy my full profile as Markdown, e.g. to paste into an AI assistant"
-      class="flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-line px-3 text-[13px] text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
+      class="-mr-2 flex cursor-pointer items-center gap-2 px-2 py-2.5 transition-colors hover:text-ink"
       aria-label="Copy full profile as Markdown"
     >
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
       </svg>
-      <span data-topbar-copy-label aria-live="polite">Copy as Markdown</span>
+      <span data-topbar-copy-label aria-live="polite"><span class="max-[600px]:hidden">Copy as Markdown</span></span>
     </button>
-  </div>
-  <SectionNav />
-
-  <!-- Pendant lamp: pull the cord to switch theme (lamp on = light). -->
-  <div class="lamp" data-lamp>
-    <span class="lamp-glow" aria-hidden="true"></span>
-    <div class="lamp-body" data-lamp-body>
-      <span class="lamp-cord" aria-hidden="true"></span>
-      <svg class="lamp-shade" width="40" height="30" viewBox="0 0 40 30" aria-hidden="true">
-        <circle class="lamp-bulb" cx="20" cy="22" r="5.5"></circle>
-        <rect x="16" y="0" width="8" height="5" rx="1" fill="var(--color-line-strong)"></rect>
-        <path d="M3 23 Q3 4 20 4 Q37 4 37 23 Z" fill="var(--color-ink)"></path>
-        <path d="M3 23 H37" stroke="var(--color-blue)" stroke-width="1.5"></path>
-      </svg>
-      <div class="lamp-pull" data-lamp-pull>
-        <button
-          type="button"
-          data-theme-toggle
-          class="lamp-bead"
-          aria-label="Pull the lamp cord to toggle light and dark theme"
-          aria-pressed="true"
-        ></button>
-      </div>
-    </div>
   </div>
 </header>
 
 <script>
+  const topbar = document.querySelector<HTMLElement>('[data-topbar]');
+  const onScroll = () => topbar?.toggleAttribute('data-scrolled', scrollY > innerHeight * 0.4);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   function fallbackCopy(text: string) {
     const textarea = document.createElement('textarea');
     textarea.value = text;
@@ -65,7 +48,7 @@ import SectionNav from './SectionNav.astro';
 
   const copyButton = document.querySelector<HTMLButtonElement>('[data-topbar-copy]');
   const copyLabel = copyButton?.querySelector<HTMLElement>('[data-topbar-copy-label]');
-  const defaultLabel = 'Copy as Markdown';
+  const defaultLabel = copyLabel?.innerHTML ?? '';
 
   copyButton?.addEventListener('click', async () => {
     const brief = document.getElementById('agent-brief');
@@ -78,170 +61,10 @@ import SectionNav from './SectionNav.astro';
       }
       copyLabel.textContent = 'Copied';
     } catch {
-      copyLabel.textContent = 'Failed';
+      copyLabel.textContent = 'Could not copy';
     }
     window.setTimeout(() => {
-      copyLabel.textContent = defaultLabel;
+      copyLabel.innerHTML = defaultLabel;
     }, 2200);
-  });
-
-  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-
-  function syncThemeToggle() {
-    const isDark = document.documentElement.classList.contains('dark');
-    themeToggle?.setAttribute('aria-pressed', String(isDark));
-  }
-  syncThemeToggle();
-
-  function applyTheme() {
-    const isDark = document.documentElement.classList.toggle('dark');
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    const favicon = document.querySelector<HTMLLinkElement>('link[data-theme-favicon]');
-    if (favicon) favicon.href = isDark ? '/favicon.svg' : '/favicon-light.svg';
-    try {
-      localStorage.setItem('ra-theme', isDark ? 'dark' : 'light');
-    } catch (e) {}
-    syncThemeToggle();
-  }
-
-  // Polygon covering the top of the viewport down to a sine-shaped edge.
-  // `progress` 0 → fully hidden, 1 → fully covering.
-  const WAVE_AMP = 5; // % of viewport height
-  const WAVE_STEPS = 24;
-  function wavePolygon(progress: number, phase: number) {
-    const base = -WAVE_AMP + progress * (100 + WAVE_AMP * 2);
-    const points = ['0% 0%', '100% 0%'];
-    for (let i = WAVE_STEPS; i >= 0; i--) {
-      const x = (i / WAVE_STEPS) * 100;
-      const y = base + WAVE_AMP * Math.sin((x / 100) * Math.PI * 3 + phase);
-      points.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
-    }
-    return `polygon(${points.join(', ')})`;
-  }
-
-  // Damped side-to-side wiggle shared by the old and new page snapshots.
-  const wiggle = [
-    'translateX(0) skewX(0deg)',
-    'translateX(-10px) skewX(1.6deg)',
-    'translateX(8px) skewX(-1.3deg)',
-    'translateX(-6px) skewX(0.9deg)',
-    'translateX(4px) skewX(-0.6deg)',
-    'translateX(-2px) skewX(0.3deg)',
-    'translateX(0) skewX(0deg)',
-  ];
-
-  let animating = false;
-
-  function prefersReducedMotion() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function switchTheme() {
-    if (!document.startViewTransition || prefersReducedMotion()) {
-      applyTheme();
-      return;
-    }
-    if (animating) return;
-    animating = true;
-
-    const transition = document.startViewTransition(applyTheme);
-    transition.ready.then(() => {
-      const duration = 900;
-      const frames = 30;
-      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-      const reveal = Array.from({ length: frames + 1 }, (_, i) => {
-        const t = i / frames;
-        return { clipPath: wavePolygon(ease(t), t * Math.PI * 4) };
-      });
-      const wiggleFrames = wiggle.map((transform) => ({ transform }));
-      const timing = { duration, easing: 'linear', fill: 'both' as const };
-
-      document.documentElement.animate(reveal, {
-        ...timing,
-        pseudoElement: '::view-transition-new(root)',
-      });
-      document.documentElement.animate(wiggleFrames, {
-        ...timing,
-        easing: 'ease-out',
-        pseudoElement: '::view-transition-image-pair(root)',
-      });
-    });
-    transition.finished.finally(() => {
-      animating = false;
-    });
-  }
-
-  // ---- Lamp pull cord ----
-  const lamp = document.querySelector<HTMLElement>('[data-lamp]');
-  const lampBody = document.querySelector<HTMLElement>('[data-lamp-body]');
-  const MAX_PULL = 46;
-  const PULL_THRESHOLD = 16;
-  let startY = 0;
-  let dragging = false;
-  let pull = 0;
-
-  function setPull(px: number) {
-    pull = px;
-    lamp?.style.setProperty('--pull', `${px}px`);
-  }
-
-  function releaseCord(shouldToggle: boolean) {
-    lamp?.classList.remove('is-dragging');
-    setPull(0);
-    if (!shouldToggle) return;
-    if (lampBody && !prefersReducedMotion()) {
-      lampBody.classList.remove('is-swinging');
-      void lampBody.offsetWidth; // restart the swing animation
-      lampBody.classList.add('is-swinging');
-    }
-    // Let the cord snap back before the page snapshot is taken.
-    window.setTimeout(switchTheme, prefersReducedMotion() ? 0 : 170);
-  }
-
-  themeToggle?.addEventListener('pointerdown', (e) => {
-    if (animating) return;
-    dragging = true;
-    startY = e.clientY;
-    themeToggle.setPointerCapture(e.pointerId);
-    lamp?.classList.add('is-dragging');
-  });
-
-  themeToggle?.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const raw = Math.max(0, e.clientY - startY);
-    // Rubber-band: easy at first, stiffer near the end.
-    setPull(MAX_PULL * (1 - Math.exp(-raw / MAX_PULL)));
-  });
-
-  function endDrag(cancelled: boolean) {
-    if (!dragging) return;
-    dragging = false;
-    const wasTap = pull < 3;
-    if (wasTap && !cancelled) {
-      autoPull();
-      return;
-    }
-    releaseCord(!cancelled && pull >= PULL_THRESHOLD);
-  }
-
-  themeToggle?.addEventListener('pointerup', () => endDrag(false));
-  themeToggle?.addEventListener('pointercancel', () => endDrag(true));
-
-  // Tap or keyboard: animate a short tug, then release.
-  function autoPull() {
-    if (animating) return;
-    if (prefersReducedMotion()) {
-      releaseCord(true);
-      return;
-    }
-    setPull(MAX_PULL * 0.65);
-    window.setTimeout(() => releaseCord(true), 140);
-  }
-
-  // Pointer interactions are handled above; only keyboard activation
-  // (Enter/Space, which reports detail === 0) comes through here.
-  themeToggle?.addEventListener('click', (e) => {
-    if (e.detail !== 0) return;
-    autoPull();
   });
 </script>

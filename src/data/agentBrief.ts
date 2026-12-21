@@ -1,5 +1,6 @@
 import { projects } from './projects';
-import { currently, experiences, profile, skillGroups } from './profile';
+import { demoFor } from './demos';
+import { currentJob, currently, experiences, profile, skillGroups } from './profile';
 import { agentMarkdownUrl, profileUrl } from './site';
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, '');
@@ -8,6 +9,7 @@ const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
 const identityMarkdown = list([
   `Name: ${profile.name}`,
   `Title: ${profile.title}`,
+  ...(currentJob ? [`Current role: ${currentJob.role} at ${currentJob.company} (${currentJob.period})`] : []),
   `Focus: ${profile.focus}`,
   `Location: ${profile.location}`,
   `Timezone: ${profile.timezone}`,
@@ -30,9 +32,12 @@ const experienceMarkdown = experiences
 
 const projectsMarkdown = projects
   .map((project) => {
-    const projectLinks = project.links?.length
-      ? '\n' + list(project.links.map((link) => `[${link.label.replace(' ↗', '')}](${link.href})`))
-      : '';
+    const demo = demoFor(project.name);
+    const projectLinkItems = [
+      ...(project.links ?? []).map((link) => `[${link.label.replace(' ↗', '')}](${link.href})`),
+      ...(demo ? [`[Demo video](${demo.src})`] : []),
+    ];
+    const projectLinks = projectLinkItems.length ? '\n' + list(projectLinkItems) : '';
 
     return [
       `### ${project.name}${project.featured ? ' — latest' : ''}`,
@@ -46,7 +51,7 @@ const skillsMarkdown = skillGroups
   .map((group) => `- **${group.label}:** ${group.lines.join(' · ')}`)
   .join('\n');
 
-const statusMarkdown = list(currently.map(plain));
+const statusMarkdown = list(currently.map((item) => item.full));
 
 const contactMarkdown = list([
   `Email: ${profile.email}`,

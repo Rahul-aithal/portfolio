@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  href: string;
+  /** File in src/logos; found from the label when left out. */
+  icon?: string;
+}
+
+const { label, href, icon } = Astro.props;
+const external = !href.startsWith('mailto:');
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class="link inline-flex items-center gap-2.5 py-1"
+>
+  <Icon name={icon ?? label} />
+  {label}
+</a>

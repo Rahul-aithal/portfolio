@@ -1,0 +1,226 @@
+{
+  "streaks": [
+    {
+      "at": 0.5,
+      "title": "Check in",
+      "detail": "tick off what you did today"
+    },
+    {
+      "at": 4.73,
+      "title": "Sync GitHub",
+      "detail": "contributions tick off the coding habit"
+    },
+    {
+      "at": 8.4,
+      "title": "Finish a task",
+      "detail": "each one earns a point"
+    },
+    {
+      "at": 11.6,
+      "title": "Open rewards",
+      "detail": "points can rescue a missed day"
+    },
+    {
+      "at": 14.9,
+      "title": "Save the streak",
+      "detail": "this one goes from 2 days to 41"
+    },
+    {
+      "at": 18.5,
+      "title": "Look back",
+      "detail": "every habit keeps its history"
+    }
+  ],
+  "lanchat": [
+    {
+      "at": 0.5,
+      "title": "Run it",
+      "detail": "on any laptop on the network"
+    },
+    {
+      "at": 3.03,
+      "title": "Pick a password",
+      "detail": "same password, same encrypted room"
+    },
+    {
+      "at": 6.4,
+      "title": "People appear",
+      "detail": "no server and no accounts"
+    },
+    {
+      "at": 9.63,
+      "title": "Say something",
+      "detail": "type and press Enter"
+    },
+    {
+      "at": 12.67,
+      "title": "Share code",
+      "detail": "blocks keep their formatting"
+    },
+    {
+      "at": 15.67,
+      "title": "Copy it",
+      "detail": "/copy grabs the latest code"
+    },
+    {
+      "at": 19.03,
+      "title": "Fix a message",
+      "detail": "press up, edit, send again"
+    }
+  ],
+  "vaultr": [
+    {
+      "at": 0.5,
+      "title": "Your files",
+      "detail": "downloads, limits and access at a glance"
+    },
+    {
+      "at": 3.0,
+      "title": "Drop a file in",
+      "detail": "any type, up to 5 GB"
+    },
+    {
+      "at": 5.8,
+      "title": "Set the limits",
+      "detail": "a download cap and an expiry date"
+    },
+    {
+      "at": 8.97,
+      "title": "Lock it down",
+      "detail": "signed-in users only"
+    },
+    {
+      "at": 11.73,
+      "title": "Get a link",
+      "detail": "a new one for every upload"
+    },
+    {
+      "at": 14.77,
+      "title": "Keep track",
+      "detail": "the new file is on the dashboard"
+    }
+  ],
+  "eventmcp": [
+    {
+      "at": 0.5,
+      "title": "Three tools",
+      "detail": "any MCP client can call them"
+    },
+    {
+      "at": 4.0,
+      "title": "What's coming up?",
+      "detail": "list the next events"
+    },
+    {
+      "at": 7.27,
+      "title": "Add an event",
+      "detail": "a name, a start and an end"
+    },
+    {
+      "at": 10.87,
+      "title": "Check it",
+      "detail": "the new event is first in the list"
+    },
+    {
+      "at": 14.67,
+      "title": "Delete it",
+      "detail": "matched by name and date"
+    },
+    {
+      "at": 18.23,
+      "title": "All clear",
+      "detail": "back to the original two events"
+    }
+  ],
+  "whatsapp-newsletter-bot": [
+    {
+      "at": 0.5,
+      "title": "Start the bot",
+      "detail": "a small Node.js server"
+    },
+    {
+      "at": 3.4,
+      "title": "Write the post",
+      "detail": "title, summary, link and author"
+    },
+    {
+      "at": 7.13,
+      "title": "Send it once",
+      "detail": "one request to the REST API"
+    },
+    {
+      "at": 9.97,
+      "title": "Every group gets it",
+      "detail": "one after the other"
+    },
+    {
+      "at": 13.4,
+      "title": "The finished message",
+      "detail": "formatted for WhatsApp"
+    }
+  ],
+  "inkwell": [
+    {
+      "at": 0.5,
+      "title": "Browse stories",
+      "detail": "or start one of your own"
+    },
+    {
+      "at": 3.17,
+      "title": "Start a story",
+      "detail": "a title and a one-line pitch"
+    },
+    {
+      "at": 6.5,
+      "title": "Write in Markdown",
+      "detail": "bold, quotes and headings"
+    },
+    {
+      "at": 9.67,
+      "title": "Preview it",
+      "detail": "the way readers will see it"
+    },
+    {
+      "at": 13.17,
+      "title": "Save it",
+      "detail": "and it joins your stories"
+    },
+    {
+      "at": 16.77,
+      "title": "Read it",
+      "detail": "just the story, nothing else"
+    }
+  ],
+  "thumbpicker": [
+    {
+      "at": 0.5,
+      "title": "Choose a video",
+      "detail": "straight from your computer"
+    },
+    {
+      "at": 3.17,
+      "title": "Check the preview",
+      "detail": "make sure it is the right one"
+    },
+    {
+      "at": 5.47,
+      "title": "Upload it",
+      "detail": "FFmpeg takes it from there"
+    },
+    {
+      "at": 8.1,
+      "title": "Browse the frames",
+      "detail": "eight of them, evenly spaced"
+    },
+    {
+      "at": 11.13,
+      "title": "Pick one",
+      "detail": "whichever tells the story"
+    },
+    {
+      "at": 13.4,
+      "title": "Download it",
+      "detail": "as an image, or as the video cover"
+    }
+  ]
+}

@@ -1,19 +1,18 @@
 ---
-import SectionHeader from './SectionHeader.astro';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
 import { currently } from '../data/profile';
 ---
 
-<section class="border-b border-line py-12" aria-labelledby="section-currently">
-  <SectionHeader title="Now" id="section-currently" />
-
-  <ul class="flex flex-col gap-3">
+<Section title="Now" id="section-currently">
+  <ul class="grid grid-cols-2 gap-x-8 gap-y-4 max-[600px]:grid-cols-1">
     {
-      currently.map((text) => (
-        <li
-          class="relative pl-5 leading-[1.7] text-ink-1 before:absolute before:left-0 before:text-faint before:content-['–']"
-          set:html={text}
-        />
+      currently.map((item) => (
+        <li class="flex items-center gap-3.5">
+          <Icon name={item.icon} size={20} />
+          {item.short}
+        </li>
       ))
     }
   </ul>
-</section>
+</Section>

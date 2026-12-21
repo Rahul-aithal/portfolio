@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { iconFor } from '../data/icons';
+
+interface Props {
+  tags: string[];
+}
+
+// Logos only. Tags without one are still in the Markdown version.
+const tags = Astro.props.tags.filter((tag) => iconFor(tag));
+---
+
+<ul class="flex flex-wrap gap-4" aria-label="Built with">
+  {
+    tags.map((tag) => (
+      <li title={tag}>
+        <Icon name={tag} size={26} />
+        <span class="sr-only">{tag}</span>
+      </li>
+    ))
+  }
+</ul>

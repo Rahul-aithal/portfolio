@@ -1,0 +1,16 @@
+---
+import { iconFor } from '../data/icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+// Every logo keeps its own shape inside the same square.
+const svg = iconFor(name)?.replace('<svg ', `<svg width="${size}" height="${size}" aria-hidden="true" `);
+---
+
+{/* Decorative: the label next to it always says the same thing. */}
+{svg && <span class:list={['inline-flex shrink-0', className]} set:html={svg.trim()} />}

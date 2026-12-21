@@ -1,0 +1,239 @@
+---
+import type { Demo } from '../data/demos';
+
+interface Props {
+  demo: Demo;
+  name: string;
+  /** Tone down a mostly white recording. */
+  dim?: boolean;
+}
+
+const { demo, name, dim = false } = Astro.props;
+---
+
+{/* Nothing moves until someone asks: a still, a play button, then a seek bar and
+    step captions while it runs. `controls` is the no-JS fallback; the script
+    below swaps it for our bar. */}
+<div class="demo" data-demo data-captions={JSON.stringify(demo.captions)}>
+  <video
+    class:list={['block w-full rounded-[0.9rem] bg-ground', dim && 'brightness-[0.72]']}
+    style={`aspect-ratio: ${demo.aspect}`}
+    src={demo.src}
+    poster={demo.poster}
+    controls
+    controlslist="nofullscreen nodownload noremoteplayback"
+    disablepictureinpicture
+    playsinline
+    muted
+    preload="none"
+    aria-label={`${name} demo video`}></video>
+  <div class="demo-bar" hidden>
+    <button type="button" data-toggle aria-label={`Play demo: ${name}`}>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path class="icon-play" d="M4 2.5v11l9-5.5z"></path>
+        <path class="icon-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"></path>
+      </svg>
+      <span>Play demo</span>
+    </button>
+    <p data-caption></p>
+    <input type="range" min="0" max="1000" value="0" step="1" aria-label={`Seek ${name} demo`} />
+  </div>
+</div>
+
+<script>
+  const demos = [...document.querySelectorAll<HTMLElement>('[data-demo]')];
+  const videos = demos.map((demo) => demo.querySelector('video')!);
+
+  for (const demo of demos) {
+    const video = demo.querySelector('video')!;
+    const bar = demo.querySelector<HTMLElement>('.demo-bar')!;
+    const button = demo.querySelector('button')!;
+    const seek = demo.querySelector('input')!;
+    const label = button.getAttribute('aria-label')!;
+    const caption = demo.querySelector<HTMLElement>('[data-caption]')!;
+    const steps: { at: number; title: string; detail: string }[] = JSON.parse(demo.dataset.captions!);
+    let shown = -1;
+    let frame = 0;
+
+    video.controls = false;
+    bar.hidden = false;
+
+    const paint = () => {
+      const at = video.duration ? video.currentTime / video.duration : 0;
+      seek.value = String(Math.round(at * 1000));
+      seek.style.setProperty('--at', `${at * 100}%`);
+      const step = Math.max(0, steps.findLastIndex((s) => s.at <= video.currentTime + 0.1));
+      if (step !== shown && steps[step]) {
+        shown = step;
+        const title = document.createElement('b');
+        title.textContent = steps[step].title;
+        caption.replaceChildren(title, ` ${steps[step].detail}`);
+      }
+      seek.setAttribute('aria-valuetext', `${Math.round(video.currentTime)} seconds`);
+    };
+    const tick = () => {
+      paint();
+      frame = requestAnimationFrame(tick);
+    };
+    const toggle = () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    };
+
+    button.addEventListener('click', toggle);
+    video.addEventListener('click', toggle);
+    video.addEventListener('play', () => {
+      for (const other of videos) if (other !== video) other.pause();
+      demo.dataset.started = '';
+      demo.dataset.playing = '';
+      button.setAttribute('aria-label', label.replace('Play', 'Pause'));
+      cancelAnimationFrame(frame);
+      tick();
+    });
+    video.addEventListener('pause', () => {
+      delete demo.dataset.playing;
+      button.setAttribute('aria-label', label);
+      cancelAnimationFrame(frame);
+      paint();
+    });
+    video.addEventListener('seeked', paint);
+    video.addEventListener('ended', () => {
+      // Back to the still.
+      delete demo.dataset.started;
+      video.load();
+    });
+    paint();
+
+    seek.addEventListener('input', () => {
+      const go = () => {
+        video.currentTime = (Number(seek.value) / 1000) * video.duration;
+        seek.style.setProperty('--at', `${Number(seek.value) / 10}%`);
+      };
+      if (video.duration) return go();
+      // Nothing is loaded until the first play or seek.
+      video.addEventListener('loadedmetadata', go, { once: true });
+      if (video.preload !== 'auto') {
+        video.preload = 'auto';
+        video.load();
+      }
+    });
+  }
+</script>
+
+<style>
+  video {
+    cursor: pointer;
+  }
+
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0.25rem 0 0 -14px;
+  }
+
+  .demo-bar[hidden] {
+    display: none;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 44px;
+    padding-inline: 14px;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  button:hover {
+    color: var(--color-ink);
+  }
+
+  button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  p {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  p :global(b) {
+    margin-right: 0.4em;
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  [data-started] button span,
+  .demo:not([data-started]) :is(p, input) {
+    display: none;
+  }
+
+  .icon-pause,
+  [data-playing] .icon-play {
+    display: none;
+  }
+
+  [data-playing] .icon-pause {
+    display: inline;
+  }
+
+  input {
+    --track: linear-gradient(
+      to right,
+      var(--hue) var(--at, 0%),
+      var(--color-line) var(--at, 0%)
+    );
+    flex: 0 1 38%;
+    min-width: 5rem;
+    height: 44px;
+    appearance: none;
+    background: var(--track) center / 100% 3px no-repeat;
+    cursor: pointer;
+  }
+
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+
+  input::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--hue);
+    outline-offset: -8px;
+  }
+
+  @media (max-width: 600px) {
+    .demo-bar {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+
+    p {
+      order: 1;
+      flex-basis: 100%;
+      overflow: hidden;
+      padding-left: 14px;
+      font-size: 0.875rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    input {
+      flex: 1;
+    }
+  }
+</style>
