@@ -17,6 +17,8 @@ export interface Project {
   bright?: boolean;
   /** The one line shown on the page. */
   short: string;
+  /** One line on the hard part. Shown only on the big projects. */
+  detail?: string;
   /** The full story, for the Markdown version of the page. */
   story: string;
   tags: string[];
@@ -33,10 +35,25 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    num: "08",
+    name: "Lanchat",
+    color: "#4cc3ff",
+    short: "Terminal chat for everyone on the same Wi-Fi. No server.",
+    detail: "Laptops find each other and connect directly. Rooms are encrypted with AES-256.",
+    story:
+      "Terminal chat for whoever is on the same Wi-Fi, with no server and no setup. Peers find each other over UDP broadcast, falling back to probing the subnet directly on networks that filter it, then connect directly. Password-protected rooms are encrypted with AES-256-GCM. Made for passing code snippets, tokens and files across a room.",
+    tags: ["Go", "UDP", "P2P", "AES-256-GCM", "TUI"],
+    links: [
+      { label: "Site", href: "https://lanchat.devaithal.tech", icon: "lanchat" },
+      { label: "Code", href: "https://github.com/Rahul-aithal/lanchat" },
+    ],
+  },
+  {
     num: "01",
     name: "InkWell",
     color: "#b79cff",
     short: "A place to write and share stories.",
+    detail: "Notifications run as a separate service, so if it goes down the app keeps working.",
     story:
       "A storytelling platform I built to learn how real-time systems work. RabbitMQ handles async notifications, Cloudinary stores media, and auth is JWT-based.",
     tags: ["Node.js", "Express", "MongoDB", "RabbitMQ", "React", "Docker"],
@@ -49,23 +66,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    num: "08",
-    name: "Lanchat",
-    color: "#4cc3ff",
-    short: "Terminal chat for everyone on the same Wi-Fi. No server.",
-    story:
-      "Terminal chat for whoever is on the same Wi-Fi, with no server and no setup. Peers find each other over UDP broadcast, falling back to probing the subnet directly on networks that filter it, then connect directly. Password-protected rooms are encrypted with AES-256-GCM. Made for passing code snippets, tokens and files across a room.",
-    tags: ["Go", "UDP", "P2P", "AES-256-GCM", "TUI"],
-    links: [
-      { label: "Site", href: "https://lanchat.devaithal.tech", icon: "lanchat" },
-      { label: "Code", href: "https://github.com/Rahul-aithal/lanchat" },
-    ],
-  },
-  {
     num: "07",
     name: "Streaks",
     color: "#3ddc84",
     short: "A habit tracker that does some of the checking for me.",
+    detail: "One Go binary and Postgres. My GitHub activity ticks off the coding habit by itself.",
     featured: true,
     story:
       "A habit and daily-task tracker that checks some of the work for me. One Go binary with Postgres behind it computes streaks from check-ins, snapshots Google Tasks daily, and lets GitHub activity tick off the coding habit by itself. Finished tasks earn points I can spend to rescue a missed day.",

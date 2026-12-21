@@ -1,17 +1,15 @@
 ---
 import Icon from './Icon.astro';
 import Section from './Section.astro';
-import { skillGroups } from '../data/profile';
-
-const items = (lines: string[]) => lines.flatMap((line) => line.split(' · '));
+import { mainStack } from '../data/profile';
 ---
 
 <Section title="Stack" id="section-stack">
   <div class="flex flex-col gap-8">
     {
-      skillGroups.map((group) => (
-        <ul class="flex flex-wrap gap-x-7 gap-y-3" aria-label={group.label}>
-          {items(group.lines).map((item) => (
+      mainStack.map((group) => (
+        <ul class="flex flex-wrap gap-x-7 gap-y-3">
+          {group.map((item) => (
             <li class="flex items-center gap-2.5">
               <Icon name={item} size={22} />
               {item}

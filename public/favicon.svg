@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>RA</title>
-  <rect width="32" height="32" fill="#050507"/>
-  <g transform="translate(16 15.75) scale(0.78) translate(-16 -15.75)">
-  <path fill="#f6f6f8" d="M3 9h8v2H3z M3 11h2v2H3z M11 11h2v2h-2z M3 13h2v2H3z M11 13h2v2h-2z M3 15h8v2H3z M3 17h2v2H3z M7 17h2v2H7z M3 19h2v2H3z M9 19h2v2h-2z M3 21h2v2H3z M11 21h2v2h-2z"/>
-  <path fill="#f6f6f8" d="M17 9h6v2h-6z M15 11h2v2h-2z M23 11h2v2h-2z M15 13h2v2h-2z M23 13h2v2h-2z M15 15h10v2H15z M15 17h2v2h-2z M23 17h2v2h-2z M15 19h2v2h-2z M23 19h2v2h-2z M15 21h2v2h-2z M23 21h2v2h-2z"/>
-  <rect x="27" y="9" width="2" height="14" fill="#f08a5d"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Rahul Aithal</title><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#2b2f63"/><stop offset=".45" stop-color="#b8475a"/><stop offset=".8" stop-color="#ff9d5c"/></linearGradient><clipPath id="c"><rect width="32" height="32" rx="7.5"/></clipPath></defs><g clip-path="url(#c)"><rect width="32" height="32" fill="url(#s)"/><path fill="#fff6e6" d="M11.74 23L7.54 23L7.54 5.50L18.39 5.50Q19.64 5.50 20.62 5.72Q21.61 5.93 22.33 6.36Q23.05 6.80 23.53 7.38Q24.01 7.97 24.23 8.73Q24.46 9.48 24.46 10.37Q24.46 12.08 23.60 13.19Q22.73 14.31 21.27 14.72L21.27 14.89Q22.18 15.03 22.79 15.44Q23.41 15.85 23.72 16.52Q24.03 17.19 24.03 18.17L24.03 21.20Q24.03 21.68 24.07 22.10Q24.10 22.52 24.22 23L19.97 23Q19.88 22.62 19.85 22.17Q19.83 21.73 19.83 21.22L19.83 18.82Q19.83 18.01 19.59 17.50Q19.35 17 18.77 16.76Q18.20 16.52 17.16 16.52L11.40 16.52L11.40 13.52L17.02 13.52Q18.82 13.52 19.52 12.82Q20.21 12.13 20.21 11Q20.21 10.37 19.98 9.92Q19.76 9.46 19.34 9.20Q18.92 8.93 18.33 8.80Q17.74 8.67 17.02 8.67L11.74 8.67"/><path fill="#140b12" d="M0 26c5-3 9-2.500 14-.5s11 2 18-1.500V32H0z"/></g></svg>

@@ -46,21 +46,19 @@ const tabs = [
       });
     }
 
-    // Without IO there is no spy — the tabs remain plain working anchors.
-    if (!('IntersectionObserver' in window)) return;
-
-    const crossing = new Set<Element>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) crossing.add(entry.target);
-          else crossing.delete(entry.target);
-        }
-        setActive([...crossing].at(-1));
-      },
-      // A thin line across the middle of the screen.
-      { rootMargin: '-50% 0px -49% 0px' },
-    );
-    targets.forEach((target) => io.observe(target));
+    // The last section to start in the upper part of the screen. The final ones
+    // are too short to get that high, so at the end of the page it is the one
+    // that was clicked, or else the last.
+    function update() {
+      const passed = targets.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.35);
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      if (!atEnd) return setActive(passed.at(-1));
+      const clicked = targets[links.findIndex((a) => a.getAttribute('href') === location.hash)];
+      const visible = clicked && clicked.getBoundingClientRect().bottom > 0;
+      setActive(visible ? clicked : targets.at(-1));
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('hashchange', update);
+    update();
   })();
 </script>

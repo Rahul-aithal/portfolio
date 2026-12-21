@@ -10,7 +10,7 @@ interface Props extends Project {
   big?: boolean;
 }
 
-const { name, color, short, tags, links = [], big = false, bright = false } = Astro.props;
+const { name, color, short, detail, tags, links = [], big = false, bright = false } = Astro.props;
 const headingId = `project-${projectSlug(name)}`;
 const demo = demoFor(name);
 ---
@@ -28,6 +28,7 @@ const demo = demoFor(name);
           {name}
         </h3>
         <p class:list={['mt-2.5', big && 'text-[1.1875rem] max-[860px]:text-[1.0625rem]']}>{short}</p>
+        {big && detail && <p class="mt-1.5 max-w-[40em] text-quiet">{detail}</p>}
       </div>
       <div class:list={['flex flex-col gap-3.5', big ? 'items-end max-[860px]:items-start' : 'w-full']}>
         <Tags tags={tags} />

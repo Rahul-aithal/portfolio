@@ -43,27 +43,27 @@
       "detail": "same password, same encrypted room"
     },
     {
-      "at": 6.4,
+      "at": 6.37,
       "title": "People appear",
       "detail": "no server and no accounts"
     },
     {
-      "at": 9.63,
+      "at": 9.6,
       "title": "Say something",
       "detail": "type and press Enter"
     },
     {
-      "at": 12.67,
+      "at": 12.9,
       "title": "Share code",
       "detail": "blocks keep their formatting"
     },
     {
-      "at": 15.67,
+      "at": 15.83,
       "title": "Copy it",
       "detail": "/copy grabs the latest code"
     },
     {
-      "at": 19.03,
+      "at": 19.1,
       "title": "Fix a message",
       "detail": "press up, edit, send again"
     }

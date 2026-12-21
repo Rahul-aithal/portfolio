@@ -1,7 +1,12 @@
+import { existsSync } from 'node:fs';
+
 export interface ProfileLink {
   label: string;
   href: string;
 }
+
+/** The link appears once this file is in public/. */
+const resume = '/Rahul-Aithal-Resume.pdf';
 
 export const profile = {
   name: 'Rahul Aithal',
@@ -19,6 +24,7 @@ export const profile = {
   summary:
     'Final-year computer science student at BNMIT. I mostly build backends and full-stack web apps, and lately I write most of my side projects in Go.',
   links: [
+    ...(existsSync(`public${resume}`) ? [{ label: 'Résumé', href: resume }] : []),
     { label: 'GitHub', href: 'https://github.com/Rahul-aithal' },
     {
       label: 'LinkedIn',
@@ -102,8 +108,18 @@ export const experiences: Experience[] = [
   },
 ];
 
-/** The job shown at the top of the page; undefined when no role is ongoing. */
+/** The job shown at the top of the page: the first ongoing one, if there is any. */
 export const currentJob = experiences.find((job) => job.period.endsWith('Present'));
+
+/**
+ * The stack shown on the page: only things a job or project above really uses.
+ * The Markdown version lists everything in skillGroups.
+ */
+export const mainStack: string[][] = [
+  ['TypeScript', 'Go', 'Node.js', 'Express', 'NestJS', 'n8n'],
+  ['React.js', 'Next.js', 'TanStack Query', 'Tailwind CSS'],
+  ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'GitHub Actions'],
+];
 
 export interface SkillGroup {
   label: string;

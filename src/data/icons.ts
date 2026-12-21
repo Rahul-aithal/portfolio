@@ -4,6 +4,7 @@
  */
 const files: Record<string, string> = {
   // Links
+  'Résumé': 'resume',
   GitHub: 'github',
   Code: 'github',
   LinkedIn: 'linkedin',
