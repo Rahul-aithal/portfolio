@@ -20,7 +20,7 @@ Use `bun run build` for a production build and `bun run preview` to inspect it.
 A project card shows a player when `public/demos/<slug>.mp4` exists (poster:
 `<slug>.jpg`), and `agent.md` links the video. Projects without a file show nothing.
 Slugs: `streaks`, `lanchat`, `vaultr`, `eventmcp`, `whatsapp-newsletter-bot`,
-`inkwell`, `hashvault-lms`, `thumbpicker`.
+`inkwell`, `thumbpicker`.
 
 The current demos are 1600x900 and silent. Nothing plays until clicked; the player
 only has play/pause and a seek bar. Step captions come from `src/data/captions.json`.

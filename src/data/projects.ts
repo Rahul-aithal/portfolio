@@ -117,18 +117,9 @@ export const projects: Project[] = [
     links: [
       {
         label: "Code",
-        href: "https://github.com/Rahul-aithal/WA_Newslatter_Bot",
+        href: "https://github.com/Rahul-aithal/WA_Newsletter_Bot",
       },
     ],
-  },
-  {
-    num: "02",
-    name: "HashVault LMS",
-    color: "#ff7eb6",
-    short: "A learning platform with adaptive video streaming.",
-    story:
-      "A learning platform I built to understand video streaming: HLS adaptive streaming, Redis caching and auth. Most of the work went into keeping it stable under concurrent load.",
-    tags: ["Node.js", "Redis", "HLS", "MongoDB", "Docker"],
   },
   {
     num: "03",
