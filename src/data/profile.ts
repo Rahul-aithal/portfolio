@@ -18,11 +18,11 @@ export const profile = {
   availability:
     'Available for full-time roles and internships in backend, full-stack, or developer tooling.',
   email: 'aithalrahul34@gmail.com',
-  education: 'BNMIT CSE · Final Year',
+  education: 'B.E. Computer Science, BNMIT · Graduating 2027',
   /** Shown at the top of the page; the summary below is for the Markdown version. */
-  headline: 'Final-year CS student in Bengaluru. I build backends and web apps, lately in Go.',
+  headline: 'Final-year CS student in Bengaluru, graduating in 2027. I build backends and web apps, lately in Go.',
   summary:
-    'Final-year computer science student at BNMIT. I mostly build backends and full-stack web apps, and lately I write most of my side projects in Go.',
+    'Final-year computer science student at BNMIT, graduating in 2027. I mostly build backends and full-stack web apps, and lately I write most of my side projects in Go.',
   links: [
     ...(existsSync(`public${resume}`) ? [{ label: 'Résumé', href: resume }] : []),
     { label: 'GitHub', href: 'https://github.com/Rahul-aithal' },
@@ -78,18 +78,18 @@ export const experiences: Experience[] = [
   {
     role: 'Frontend Developer Intern',
     company: 'XParth Technologies',
-    short: 'Building an admin platform in Next.js. 10+ pages shipped so far.',
+    short: 'One of two frontend developers on an internal tenant management platform. I own several core modules, including user management and drag-and-drop bulk import.',
     site: 'https://xparth.com',
     icon: '/logos/xparth.png',
     location: 'Remote',
     period: 'Jul 2026 – Present',
     bullets: [
-      'Building a Next.js/TypeScript admin platform. Shipped 10+ pages so far.',
+      'Own several core modules of an internal tenant management platform in Next.js and TypeScript, as one of two frontend developers. Test each module end to end.',
+      'Built user management views, edit forms that track unsaved changes, drag-and-drop bulk import, and filterable tables with TanStack Table and TanStack Query.',
       'Built shared components and file import workflows that other screens reuse.',
-      'Server state with TanStack Query, UI built on shadcn/ui.',
-      'Integrated PostHog analytics to measure feature usage and adoption.',
+      'Set up PostHog analytics behind a Cloudflare Workers reverse proxy so ad blockers do not drop events, and fixed proxy routing and staging DNS failures.',
     ],
-    tags: ['Next.js', 'TypeScript', 'TanStack Query', 'shadcn/ui', 'PostHog'],
+    tags: ['Next.js', 'TypeScript', 'TanStack Query', 'TanStack Table', 'shadcn/ui', 'PostHog', 'Cloudflare Workers'],
   },
   {
     role: 'Full-Stack Developer Intern',

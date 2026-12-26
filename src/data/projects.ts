@@ -49,23 +49,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    num: "01",
-    name: "InkWell",
-    color: "#b79cff",
-    short: "A place to write and share stories.",
-    detail: "Notifications run as a separate service, so if it goes down the app keeps working.",
-    story:
-      "A storytelling platform I built to learn how real-time systems work. RabbitMQ handles async notifications, Cloudinary stores media, and auth is JWT-based.",
-    tags: ["Node.js", "Express", "MongoDB", "RabbitMQ", "React", "Docker"],
-    links: [
-      { label: "Live", href: "https://ink-well-client.vercel.app/", icon: "inkwell" },
-      {
-        label: "Code",
-        href: "https://github.com/Rahul-aithal/Ink-well-client",
-      },
-    ],
-  },
-  {
     num: "07",
     name: "Streaks",
     color: "#3ddc84",
@@ -86,11 +69,29 @@ export const projects: Project[] = [
     color: "#ff9f5a",
     bright: true,
     short: "File sharing with expiring links and download limits.",
+    detail: "Files live in MinIO, with a dashboard for shared links and download stats.",
     story:
       "A file-sharing platform with GitHub OAuth, expiring links, download limits and a live dashboard, backed by MinIO object storage. Eight versioned releases so far.",
     tags: ["Next.js 16", "TypeScript", "Tailwind", "Radix UI", "PostgreSQL", "Drizzle ORM", "MinIO", "Docker", "GitHub Actions"],
     links: [
       { label: "Code", href: "https://github.com/Rahul-aithal/vaultr" },
+    ],
+  },
+  {
+    num: "01",
+    name: "InkWell",
+    color: "#b79cff",
+    short: "A place to write and share stories.",
+    detail: "Notifications run as a separate service, so if it goes down the app keeps working.",
+    story:
+      "A storytelling platform I built to learn how real-time systems work. RabbitMQ handles async notifications, Cloudinary stores media, and auth is JWT-based.",
+    tags: ["Node.js", "Express", "MongoDB", "RabbitMQ", "React", "Docker"],
+    links: [
+      { label: "Live", href: "https://ink-well-client.vercel.app/", icon: "inkwell" },
+      {
+        label: "Code",
+        href: "https://github.com/Rahul-aithal/Ink-well-client",
+      },
     ],
   },
   {
